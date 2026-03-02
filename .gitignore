@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+src/eavec/lib/*.so
+src/eavec/lib/*.dll
+*.o
+kernels/*.ea.json
