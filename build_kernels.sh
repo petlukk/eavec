@@ -6,7 +6,13 @@
 #   EA_BIN=/path/to/ea ./build_kernels.sh
 set -euo pipefail
 
-EA="${EA_BIN:-ea}"
+# Resolve to absolute path so subshells (cd "$LIB_DIR") can find it
+_ea_input="${EA_BIN:-ea}"
+if [[ "$_ea_input" == */* ]]; then
+    EA="$(cd "$(dirname "$_ea_input")" && pwd)/$(basename "$_ea_input")"
+else
+    EA="$_ea_input"
+fi
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 LIB_DIR="$SCRIPT_DIR/src/eavec/lib"
 KERNEL_DIR="$SCRIPT_DIR/kernels"
